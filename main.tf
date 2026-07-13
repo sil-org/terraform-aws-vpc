@@ -130,7 +130,7 @@ resource "aws_nat_gateway" "nat_gateway" {
 resource "aws_ec2_transit_gateway_vpc_attachment" "transit_gateway" {
   count = var.use_transit_gateway ? 1 : 0
 
-  subnet_ids                                      = aws_subnet.private_subnet.*.id
+  subnet_ids                                      = aws_subnet.private_subnet[*].id
   transit_gateway_id                              = var.transit_gateway_id
   vpc_id                                          = aws_vpc.vpc.id
   transit_gateway_default_route_table_association = var.transit_gateway_default_route_table_association
@@ -184,7 +184,7 @@ resource "aws_route" "transit_gateway" {
 
 resource "aws_route_table_association" "private_route" {
   count          = length(var.aws_zones)
-  subnet_id      = element(aws_subnet.private_subnet.*.id, count.index)
+  subnet_id      = element(aws_subnet.private_subnet[*].id, count.index)
   route_table_id = aws_route_table.private_route_table.id
 }
 
@@ -217,7 +217,7 @@ resource "aws_route" "public_ipv6" {
 
 resource "aws_route_table_association" "public_route" {
   count          = length(var.aws_zones)
-  subnet_id      = element(aws_subnet.public_subnet.*.id, count.index)
+  subnet_id      = element(aws_subnet.public_subnet[*].id, count.index)
   route_table_id = aws_route_table.igw_route_table.id
 }
 
@@ -226,7 +226,7 @@ resource "aws_route_table_association" "public_route" {
  */
 resource "aws_db_subnet_group" "db_subnet_group" {
   name       = "db-subnet-${var.app_name}-${var.app_env}"
-  subnet_ids = aws_subnet.private_subnet.*.id
+  subnet_ids = aws_subnet.private_subnet[*].id
 
   tags = {
     Name     = "db-subnet-${var.app_name}-${var.app_env}"
