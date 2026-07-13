@@ -68,3 +68,14 @@ output "aws_zones" {
 output "nat_gateway_ip" {
   value = module.full.nat_gateway_ip
 }
+
+terraform {
+  required_version = ">= 1.1.0"
+
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = ">= 5.0.0, < 7.0.0"
+    }
+  }
+}
